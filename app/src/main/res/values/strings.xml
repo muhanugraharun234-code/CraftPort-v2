@@ -1,0 +1,80 @@
+<resources>
+    <string name="app_name">ModForge</string>
+    <string name="app_tagline">Java Mod ke Addon Bedrock</string>
+
+    <!-- Navigation -->
+    <string name="nav_converter">Konverter</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_guide">Panduan</string>
+
+    <!-- Hero & Input -->
+    <string name="hero_badge">ENGINE KONVERSI + AI PRO-DEV</string>
+    <string name="hero_title">Ubah Mod Java (.jar) menjadi Addon Bedrock (.mcaddon)</string>
+    <string name="hero_subtitle">Ekstrak aset, tekstur, resep, item, blok, dan porting logika Script API otomatis dengan AI Pro-Dev.</string>
+    <string name="btn_pick_jar">Pilih File .jar</string>
+    <string name="btn_load_demo">Muat Mod Sampel</string>
+    <string name="btn_change_jar">Ganti File .jar</string>
+
+    <!-- Analysis -->
+    <string name="section_detected_mod">Analisis Mod Terdeteksi</string>
+    <string name="stat_items">Item</string>
+    <string name="stat_blocks">Blok</string>
+    <string name="stat_recipes">Resep</string>
+    <string name="stat_textures">Tekstur</string>
+    <string name="stat_lang">Entri Bahasa</string>
+    <string name="stat_sounds">Suara</string>
+
+    <!-- Config -->
+    <string name="section_conversion_config">Konfigurasi Addon Bedrock</string>
+    <string name="field_pack_name">Nama Addon</string>
+    <string name="field_namespace">Namespace Bedrock (huruf kecil)</string>
+    <string name="field_pack_version">Versi Pack (x.y.z)</string>
+    <string name="field_target_version">Target Versi Minecraft Bedrock</string>
+    <string name="toggle_ai_pro_dev">Mode AI Pro-Dev (Gemini Porting)</string>
+    <string name="toggle_ai_pro_dev_desc">Tulis ulang Script API @minecraft/server, entitas, &amp; tuning item/blok secara cerdas.</string>
+    <string name="ai_model_picker_title">Pilih Model AI (Gratis &amp; Berbayar)</string>
+    <string name="ai_model_paid_notice">Model berbayar memerlukan paket langganan ModForge Pro aktif dan billing Firebase Blaze pada backend.</string>
+    <string name="pro_title">ModForge Pro • Gemini Argon</string>
+    <string name="pro_subtitle">Buka model Gemini 4 Argon Pro untuk porting mekanik kompleks Forge/Fabric secara mendalam.</string>
+    <string name="pro_btn_subscribe">Langganan via Google Play</string>
+    <string name="pro_btn_restore">Pulihkan Pembelian</string>
+    <string name="pro_btn_use_free">Tetap Pakai Model Gratis</string>
+    <string name="toggle_items">Konversi Item, Alat, Armor &amp; Makanan</string>
+    <string name="toggle_blocks">Konversi Blok Multi-Sisi &amp; Loot Table</string>
+    <string name="toggle_recipes">Konversi Resep + Pemetaan Tag Forge/Fabric</string>
+    <string name="toggle_textures">Salin Tekstur &amp; Buat Atlas JSON</string>
+    <string name="toggle_crop_anim">Potong Sprite Animasi ke Frame Pertama</string>
+    <string name="toggle_lang">Konversi Multi-Bahasa (en_US, id_ID, dll.)</string>
+    <string name="toggle_sounds">Sertakan Definisi Suara (.ogg)</string>
+    <string name="toggle_script_api">Sertakan Script API (@minecraft/server)</string>
+    <string name="btn_start_convert">Konversi ke .mcaddon</string>
+    <string name="converting_title">Memproses Addon Bedrock...</string>
+
+    <!-- Results & Inspector -->
+    <string name="result_success_title">Addon Siap Dipasang!</string>
+    <string name="btn_open_minecraft">Buka di Minecraft</string>
+    <string name="btn_export_mcaddon">Simpan .mcaddon</string>
+    <string name="btn_share_mcaddon">Bagikan</string>
+    <string name="btn_inspect_files">Inspeksi &amp; Edit Kode</string>
+    <string name="btn_view_status">Lihat Status &amp; Rincian</string>
+    <string name="inspector_title">Inspektor Paket Addon</string>
+    <string name="status_screen_title">Status Konversi &amp; Analisis</string>
+    <string name="status_breakdown_title">Rincian Analisis Paket (.jar)</string>
+    <string name="btn_back">Kembali</string>
+    <string name="compatibility_title">Laporan Kompatibilitas</string>
+
+    <!-- History -->
+    <string name="history_title">Riwayat Addon Tersimpan</string>
+    <string name="history_empty_title">Belum Ada Addon Tersimpan</string>
+    <string name="history_empty_desc">Pilih file .jar Mod Java atau coba Mod Sampel di tab Konverter untuk mulai membuat file .mcaddon.</string>
+    <string name="btn_delete">Hapus</string>
+
+    <!-- Guide & Settings -->
+    <string name="guide_title">Panduan Konversi Java ke Bedrock</string>
+    <string name="settings_appearance_title">Pengaturan Tampilan</string>
+    <string name="settings_appearance_subtitle">Pilih mode terang, gelap, atau ikuti tema sistem perangkat.</string>
+    <string name="theme_mode_system">Sistem</string>
+    <string name="theme_mode_light">Terang</string>
+    <string name="theme_mode_dark">Gelap</string>
+    <string name="cd_theme_settings">Pengaturan Tampilan</string>
+</resources>
