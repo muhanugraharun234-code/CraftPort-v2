@@ -3,12 +3,10 @@ name: Build ModForge APK
 on:
   push:
     branches: [ "main", "master" ]
-  pull_request:
-    branches: [ "main", "master" ]
   workflow_dispatch:
     inputs:
       build_type:
-        description: "Pilih jenis APK yang mau di-build"
+        description: "Pilih mode build"
         required: false
         type: choice
         options:
@@ -21,29 +19,29 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout kode project
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Pasang Java JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: ${{ vars.JAVA_VERSION || '17' }}
 
-      - name: Set up Android SDK
+      - name: Pasang Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Setup Gradle
+      - name: Siapkan Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Tentukan tipe build
+      - name: Tentukan mode build
         id: config
         run: |
           TYPE="${{ inputs.build_type || vars.BUILD_TYPE || 'release' }}"
           echo "build_type=$TYPE" >> "$GITHUB_OUTPUT"
-          echo "Tipe build yang dipakai: $TYPE"
+          echo "Mode build: $TYPE"
 
-      - name: Buat file .env untuk Secrets Gradle Plugin
+      - name: Buat file .env otomatis
         run: |
           if [ -n "${{ secrets.GEMINI_API_KEY }}" ]; then
             echo "GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" > .env
@@ -51,16 +49,39 @@ jobs:
             echo "GEMINI_API_KEY=placeholder" > .env
           fi
 
-      - name: Siapkan Keystore (Release atau Debug)
+      - name: Siapkan Keystore otomatis (tanpa Termux)
         run: |
           if [ "${{ steps.config.outputs.build_type }}" = "release" ]; then
-            if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-              echo "ERROR: Secret KEYSTORE_BASE64 belum diisi! Isi secret tersebut atau ubah variable BUILD_TYPE ke 'debug'."
-              exit 1
+            STORE_PASS="${{ secrets.STORE_PASSWORD }}"
+            if [ -z "$STORE_PASS" ]; then
+              STORE_PASS="ModForge2026"
             fi
+
+            KEY_PASS="${{ secrets.KEY_PASSWORD }}"
+            if [ -z "$KEY_PASS" ]; then
+              KEY_PASS="$STORE_PASS"
+            fi
+
             KEYSTORE_NAME="${{ vars.KEYSTORE_FILENAME || 'my-upload-key.jks' }}"
-            printf '%s' "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 -d > "${{ github.workspace }}/$KEYSTORE_NAME"
-            echo "KEYSTORE_PATH=${{ github.workspace }}/$KEYSTORE_NAME" >> "$GITHUB_ENV"
+            KEYSTORE_FULL_PATH="${{ github.workspace }}/$KEYSTORE_NAME"
+
+            if [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+              printf '%s' "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\r\n ' | base64 -d > "$KEYSTORE_FULL_PATH"
+            else
+              keytool -genkeypair -v \
+                -keystore "$KEYSTORE_FULL_PATH" \
+                -storepass "$STORE_PASS" \
+                -alias upload \
+                -keypass "$KEY_PASS" \
+                -keyalg RSA \
+                -keysize 2048 \
+                -validity 10000 \
+                -dname "CN=ModForge,O=ModForge,C=ID"
+            fi
+
+            echo "KEYSTORE_PATH=$KEYSTORE_FULL_PATH" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
           else
             if [ ! -f "${{ github.workspace }}/debug.keystore" ]; then
               keytool -genkeypair -v \
@@ -75,13 +96,10 @@ jobs:
             fi
           fi
 
-      - name: Beri izin eksekusi gradlew
+      - name: Beri izin gradlew
         run: chmod +x gradlew
 
-      - name: Build APK
-        env:
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Compile menjadi APK
         run: |
           if [ "${{ steps.config.outputs.build_type }}" = "release" ]; then
             ./gradlew assembleRelease --no-daemon --stacktrace
@@ -89,7 +107,7 @@ jobs:
             ./gradlew assembleDebug --no-daemon --stacktrace
           fi
 
-      - name: Upload APK Artifact
+      - name: Upload hasil APK
         uses: actions/upload-artifact@v4
         with:
           name: ModForge-${{ steps.config.outputs.build_type }}-APK
