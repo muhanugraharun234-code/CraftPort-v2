@@ -49,7 +49,7 @@ jobs:
             echo "GEMINI_API_KEY=placeholder" > .env
           fi
 
-      - name: Siapkan Keystore otomatis (tanpa Termux)
+      - name: Siapkan Keystore otomatis
         run: |
           if [ "${{ steps.config.outputs.build_type }}" = "release" ]; then
             STORE_PASS="${{ secrets.STORE_PASSWORD }}"
@@ -96,7 +96,7 @@ jobs:
             fi
           fi
 
-      - name: Beri izin gradlew
+      - name: Beri izin eksekusi gradlew
         run: chmod +x gradlew
 
       - name: Compile menjadi APK
